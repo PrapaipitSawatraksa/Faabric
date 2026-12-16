@@ -1,0 +1,24 @@
+import 'dotenv/config';
+import express from 'express';
+import cors from 'cors';
+import cookieParser from 'cookie-parser';
+import { requireAuth, requireAdmin } from './auth/auth.js';
+import authRoutes from './auth/routes.js';
+import telemetryRoutes from './telemetry/routes.js';
+import reportRoutes from './reports/routes.js';
+import { getMqttStatus, startMqtt } from './mqtt/client.js';
+const app = express();
+app.use(cors({ origin: process.env.FRONTEND_ORIGIN, credentials: true }));
+app.use(express.json({ limit: '1mb' }));
+app.use(cookieParser());
+app.get('/api/health', (_req, res) => res.json({ status: 'ok', mqtt: getMqttStatus() }));
+app.use('/api/auth', authRoutes);
+app.use('/api/telemetry', requireAuth, telemetryRoutes);
+app.use('/api/reports', requireAuth, reportRoutes);
+app.get('/api/admin/health', requireAuth, requireAdmin, (_req, res) => res.json({ role: 'admin', status: 'ok' }));
+app.use((error, _req, res, _next) => {
+  console.error(error);
+  res.status(500).json({ error: 'เกิดข้อผิดพลาดภายในระบบ' });
+});
+const port = Number(process.env.PORT || 3001);
+app.listen(port, '0.0.0.0', () => { console.log('DPlus API listening on port ' + port); startMqtt(); });

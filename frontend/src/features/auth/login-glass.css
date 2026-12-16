@@ -1,0 +1,505 @@
+.glass-login {
+  --login-bg: radial-gradient(circle at 82% 18%, #043856 0%, #0b112c 48%, #1d0936 100%);
+  --login-cyan-glow: #00e5ff35;
+  --login-violet-glow: #8e24aa50;
+  --login-glass: linear-gradient(155deg, #34436780, #121a388f);
+  --login-stroke: #00e5ff85;
+  --login-shadow: #040917a6;
+  --login-ink: #f9fbff;
+  --login-muted: #b7c2d9;
+  --login-accent: #55edff;
+  --login-focus: #00dcff;
+  --login-field: #0d122ab3;
+  --login-field-hover: #141d3b;
+  --login-field-border: #9aacc355;
+  --login-button: linear-gradient(90deg, #007b9c, #245bcb 46%, #7828d5);
+  --login-error-ink: #fecdde;
+  --login-error-fill: #ac2d5733;
+  display: grid;
+  grid-template: auto 1fr / minmax(0, 1fr);
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 20px clamp(16px, 3vw, 38px) 54px;
+  color: var(--login-ink);
+  background: var(--login-bg);
+  color-scheme: dark;
+}
+
+[data-theme="light"] .glass-login {
+  --login-bg: radial-gradient(circle at 84% 14%, #cceffb 0%, #edf2ff 48%, #e7d9fb 100%);
+  --login-cyan-glow: #50d4f065;
+  --login-violet-glow: #b48aef72;
+  --login-glass: linear-gradient(155deg, #ffffff9c, #f3f4ff65);
+  --login-stroke: #ffffffdc;
+  --login-shadow: #443a7b35;
+  --login-ink: #121c46;
+  --login-muted: #4b5877;
+  --login-accent: #00558b;
+  --login-focus: #046ca6;
+  --login-field: #fafdffb8;
+  --login-field-hover: #fff;
+  --login-field-border: #7f96c077;
+  --login-error-ink: #8e1947;
+  --login-error-fill: #ffc4d459;
+  color-scheme: light;
+}
+
+.glass-login-background {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.glass-login-background::before,
+.glass-login-background::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  width: clamp(340px, 44vw, 600px);
+  aspect-ratio: 1;
+  filter: blur(76px);
+  animation: glass-login-glow 8s ease-in-out infinite alternate;
+}
+
+.glass-login-background::before {
+  top: -16%;
+  right: -9%;
+  background: var(--login-cyan-glow);
+}
+
+.glass-login-background::after {
+  bottom: -23%;
+  left: -12%;
+  background: var(--login-violet-glow);
+  animation-delay: -4s;
+}
+
+@keyframes glass-login-glow {
+  from { opacity: .6; transform: scale(.96); }
+  to { opacity: .99; transform: scale(1.14); }
+}
+
+.glass-login-waves {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  stroke-width: 1.25;
+  opacity: .64;
+}
+
+.glass-login-preferences {
+  justify-self: end;
+  display: flex;
+  gap: 8px;
+}
+
+.app-root .glass-login .glass-login-preferences button {
+  border-color: var(--login-field-border);
+  background: var(--login-field);
+  color: var(--login-muted);
+}
+
+.app-root .glass-login .glass-login-preferences button:hover {
+  border-color: var(--login-focus);
+  color: var(--login-accent);
+}
+
+.glass-login-card {
+  align-self: center;
+  justify-self: center;
+  width: min(100%, 420px);
+  padding: 42px clamp(24px, 5vw, 40px) 43px;
+  border: 0;
+  border-radius: 24px;
+  position: relative;
+  overflow: hidden;
+  color: var(--login-ink);
+  background: var(--login-glass);
+  box-shadow: 0 24px 64px -14px var(--login-shadow), 0 0 40px #00d6ff18, inset 0 1px 0 #ffffff60, inset 0 -1px 0 #ffffff18;
+  -webkit-backdrop-filter: blur(20px) saturate(148%);
+  backdrop-filter: blur(20px) saturate(148%);
+}
+
+.glass-login-card::before,
+.glass-login-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.glass-login-card::before {
+  padding: 1px;
+  background: linear-gradient(132deg, var(--login-stroke), #aa46df66 55%, var(--login-stroke));
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+}
+
+.glass-login-card::after {
+  inset: -36%;
+  background: linear-gradient(114deg, transparent 38%, #5ce8ff0d 46%, #a66cf119 51%, transparent 62%);
+  animation: glass-login-sheen 12s ease-in-out infinite alternate;
+}
+
+@keyframes glass-login-sheen {
+  from { transform: translateX(-14%); opacity: .45; }
+  to { transform: translateX(17%); opacity: .9; }
+}
+
+.glass-login-card > * { position: relative; z-index: 1; }
+
+.glass-login-brand {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  margin-bottom: 27px;
+  filter: drop-shadow(0 4px 16px #00d9ff37);
+}
+
+.glass-login-brand svg {
+  width: 82px;
+  height: auto;
+}
+
+.glass-login-brand img {
+  width: 168px;
+  height: auto;
+}
+
+.glass-login-heading {
+  text-align: center;
+  margin-bottom: 27px;
+}
+
+.glass-login-heading h1 {
+  font-size: 26px;
+  line-height: 1.24;
+  letter-spacing: -.035em;
+  margin: 0 0 6px;
+}
+
+.glass-login-heading p,
+.glass-login-help p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--login-muted);
+}
+
+.glass-login-form {
+  display: grid;
+  gap: 16px;
+}
+
+.glass-login-field { position: relative; }
+
+.glass-login-field input {
+  display: block;
+  width: 100%;
+  min-height: 49px;
+  border-radius: 12px;
+  border: 1px solid var(--login-field-border);
+  padding: 12px 46px;
+  font: inherit;
+  font-size: .95rem;
+  color: var(--login-ink);
+  background: var(--login-field);
+  transition: border-color .2s, background .2s, box-shadow .2s;
+}
+
+.glass-login-field input::placeholder { color: var(--login-muted); }
+
+.glass-login-field input:hover,
+.glass-login-field input:focus {
+  border-color: var(--login-focus);
+  background: var(--login-field-hover);
+}
+
+.glass-login-field input:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px #00d9ff29, 0 0 16px #00d9ff22;
+}
+
+.glass-login-field svg {
+  display: block;
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.glass-login-field-icon {
+  position: absolute;
+  top: 50%;
+  left: 16px;
+  transform: translateY(-50%);
+  color: var(--login-accent);
+  pointer-events: none;
+}
+
+.glass-login-eye {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 44px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 0 12px 12px 0;
+  color: var(--login-muted);
+  background: transparent;
+}
+
+.glass-login-eye svg { width: 17px; height: 17px; }
+.glass-login-eye:hover { color: var(--login-accent); }
+
+.glass-login-options,
+.glass-login-options label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.glass-login-options {
+  flex-wrap: wrap;
+  justify-content: space-between;
+  padding: 1px 0 5px;
+  font-size: .8rem;
+  color: var(--login-ink);
+}
+
+.glass-login-options label { cursor: pointer; }
+.glass-login-options input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: #226ac9;
+  cursor: pointer;
+}
+
+.glass-login-link {
+  background: none;
+  border: 0;
+  border-radius: 3px;
+  padding: 4px 0;
+  color: var(--login-accent);
+  font: inherit;
+  font-weight: 600;
+}
+
+.glass-login-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+.glass-login-submit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 49px;
+  padding: 10px 18px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--login-button);
+  box-shadow: 0 7px 24px -4px #00ceff63, 0 6px 24px -2px #8b2cf54f;
+  font: inherit;
+  font-weight: 700;
+  color: #fff;
+  transition: transform .2s, filter .2s, box-shadow .2s;
+}
+
+.glass-login-submit:hover:not(:disabled) {
+  filter: brightness(1.11);
+  transform: translateY(-1px);
+  box-shadow: 0 9px 28px -3px #00ceff68, 0 6px 24px -2px #8b2cf568;
+}
+
+.glass-login-submit:disabled { opacity: .78; cursor: wait; }
+.glass-login :is(button, input[type="checkbox"]):focus-visible { outline: 2px solid var(--login-focus); outline-offset: 3px; }
+
+.glass-login-error {
+  margin: 0;
+  padding: 10px 12px;
+  background: var(--login-error-fill);
+  color: var(--login-error-ink);
+  border: 1px solid #e750826d;
+  border-radius: 10px;
+  font-size: .8rem;
+  line-height: 1.45;
+}
+
+.glass-login-spinner {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid #ffffff55;
+  border-top-color: #fff;
+  animation: glass-login-spin .75s linear infinite;
+}
+
+@keyframes glass-login-spin { to { transform: rotate(1turn); } }
+
+.glass-login-help {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(calc(100% - 32px), 380px);
+  height: fit-content;
+  padding: 28px;
+  text-align: center;
+  background-color: #111a32;
+}
+
+[data-theme="light"] .glass-login-help { background-color: #f3f5ff; }
+.glass-login-help::backdrop { background: #060a1ebf; backdrop-filter: blur(4px); }
+.glass-login-help h2 { margin: 0 0 10px; font-size: 20px; }
+.glass-login-help p { margin-bottom: 22px; }
+
+@media (max-width: 480px) {
+  .glass-login { padding-top: 14px; padding-bottom: 32px; }
+  .glass-login-preferences { margin-bottom: 20px; }
+  .glass-login-card { padding-top: 32px; padding-bottom: 32px; }
+  .glass-login-field input { font-size: 16px; }
+  .glass-login-waves { opacity: .82; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glass-login-background::before,
+  .glass-login-background::after,
+  .glass-login-card::after,
+  .glass-login-spinner { animation: none; }
+  .glass-login-field input,
+  .glass-login-submit { transition: none; }
+}
+
+.glass-login-position {
+  display: grid;
+  min-width: 0;
+  gap: 5px;
+  margin: 0;
+  padding: 8px 10px;
+  border: 1px solid var(--brand-border);
+  border-radius: 10px;
+  font-size: .85rem;
+}
+.glass-login-position label { display: flex; align-items: center; gap: 7px; cursor: pointer; }
+.glass-login-position input[type="radio"] { accent-color: var(--brand-accent); }
+
+.glass-login-mode {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 0 0 17px;
+}
+.glass-login-mode::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 50% 0 0;
+  border-radius: 999px;
+  background: var(--login-field);
+  box-shadow: 0 4px 12px var(--login-shadow), inset 0 1px 0 #ffffff35;
+  transition: transform 240ms ease;
+  pointer-events: none;
+}
+.glass-login-card[data-registering="true"] .glass-login-mode::before {
+  transform: translateX(100%);
+}
+.glass-login-mode button {
+  min-height: 40px;
+  padding: 7px 5px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--login-muted);
+  font: inherit;
+  font-weight: 600;
+}
+.glass-login-mode button:hover,
+.glass-login-mode button[aria-pressed="true"] {
+  color: var(--login-ink);
+}
+@media (prefers-reduced-motion: reduce) {
+  .glass-login-mode::before { transition: none; }
+}
+.glass-login-card[data-registering="true"] { padding-block: 24px; }
+.glass-login-card[data-registering="true"] .glass-login-heading { margin-bottom: 15px; }
+.glass-login-card[data-registering="true"] .glass-login-form { gap: 10px; }
+.glass-login-position label { padding: 3px 6px; border-radius: 6px; }
+.glass-login-position label[data-selected="true"] {
+  background: var(--brand-cyan-tint);
+  color: var(--brand-accent);
+}
+.glass-login-mode button:focus-visible, .glass-login-position input:focus-visible {
+  outline: 2px solid var(--login-accent);
+  outline-offset: 2px;
+}
+
+.glass-login-mode {
+  padding: 4px;
+  border: 1px solid var(--login-field-border);
+  border-radius: 999px;
+  background: var(--login-glass);
+  box-shadow: inset 0 1px 0 #ffffff35;
+}
+.glass-login-mode::before { inset: 4px auto 4px 4px; width: calc(50% - 4px); }
+.glass-login-position {
+  padding: 8px;
+  border-color: var(--login-field-border);
+  border-radius: 16px;
+  background: var(--login-glass);
+}
+.glass-login-position legend { padding-inline: 6px; font-weight: 650; }
+.glass-login-position-options {
+  display: grid;
+  grid-auto-rows: 1fr;
+  position: relative;
+  isolation: isolate;
+}
+.glass-login-position-options::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 auto;
+  height: 25%;
+  border: 1px solid var(--login-field-border);
+  border-radius: 999px;
+  background: var(--login-field);
+  box-shadow: inset 0 1px 0 #ffffff35, 0 3px 10px var(--login-shadow);
+  opacity: 0;
+  transform: translateY(var(--position-offset, 0%));
+  transition: transform 240ms ease, opacity 160ms ease;
+  pointer-events: none;
+}
+.glass-login-position-options:has(:checked)::before { opacity: 1; }
+.glass-login-position-options:has(label:nth-child(2) :checked) { --position-offset: 100%; }
+.glass-login-position-options:has(label:nth-child(3) :checked) { --position-offset: 200%; }
+.glass-login-position-options:has(label:nth-child(4) :checked) { --position-offset: 300%; }
+.glass-login-position-options label { min-height: 38px; padding: 6px 12px; border-radius: 999px; }
+.glass-login-position-options label[data-selected="true"] { background: transparent; }
+@media (prefers-reduced-motion: reduce) {
+  .glass-login-position-options::before { transition: none; }
+}
+.glass-login-position input { flex: none; margin: 0; }
+.glass-login-form .glass-login-password-hint,
+.glass-login-form .glass-login-inline-error { margin: 0; font-size: .85rem; }
+.glass-login-password-hint { color: var(--login-muted); }
+.glass-login-inline-error { color: var(--login-error-ink); }
+.glass-login-field input[aria-invalid="true"] { border-color: var(--login-error-ink); }
+
+.glass-login-google:not(:empty) {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  min-width: 0;
+  margin-top: 14px;
+}

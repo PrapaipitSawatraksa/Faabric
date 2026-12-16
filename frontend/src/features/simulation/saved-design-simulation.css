@@ -1,0 +1,92 @@
+.saved-simulation h2 { margin-top: 0; }
+.saved-simulation-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin-bottom: 12px;
+}
+.saved-simulation .saved-simulation-controls label { margin: 0; }
+.saved-simulation .saved-simulation-controls button { margin: 0; }
+.saved-simulation .saved-simulation-controls button:disabled { opacity: 0.55; cursor: default; }
+.saved-simulation-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.saved-simulation-summary li {
+  padding: 4px 8px;
+  border: 1px solid var(--brand-border);
+  border-radius: 8px;
+  font-size: 0.84rem;
+}
+.saved-simulation-viewport {
+  height: clamp(300px, 52vh, 580px);
+  overflow: hidden;
+  border: 1px solid var(--brand-border);
+  border-radius: 12px;
+}
+.saved-simulation-note { font-size: 0.86rem; margin-bottom: 0; }
+
+.saved-simulation-tank-label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: max-content;
+  min-height: 23px;
+  padding: 2px 7px;
+  border: 1px solid var(--brand-border);
+  border-radius: 999px;
+  background: #fff;
+  color: #000;
+  white-space: nowrap;
+  font-size: .66rem;
+  line-height: 1.25;
+  pointer-events: none;
+}
+.saved-simulation-tank-label::before {
+  content: '';
+  flex: none;
+  width: 6px;
+  height: 6px;
+  margin-inline: 2px;
+  border-radius: 50%;
+  background: #00add5;
+  box-shadow: 0 0 0 2px #00add530;
+}
+.saved-simulation .saved-simulation-tank-label > span {
+  flex: none;
+  color: inherit;
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+}
+.saved-simulation .water-playback-controls label { flex: 1 1 220px; margin: 4px 0 0; font-size: .83rem; }
+.saved-simulation-controls a { color: inherit; }
+
+.saved-simulation-transparency {
+  display: grid;
+  gap: 4px;
+  margin-bottom: 12px;
+  max-width: 460px;
+}
+.saved-simulation .saved-simulation-transparency label { margin: 0; }
+.saved-simulation-transparency-track {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: .85rem;
+}
+.saved-simulation-transparency-track input {
+  flex: 1;
+  min-width: 0;
+  accent-color: var(--brand-accent);
+}
+.saved-simulation-transparency-track output {
+  min-width: 4ch;
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}

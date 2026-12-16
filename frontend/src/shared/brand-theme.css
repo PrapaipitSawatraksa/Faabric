@@ -1,0 +1,45 @@
+/* FAABRIC logo colors and the interface palette for each mode. */
+:root {
+  --brand-navy: #00175f;
+  --brand-blue: #004cb4;
+  --brand-cyan: #02a9e1;
+  --brand-violet: #5f01fc;
+  --brand-gradient: linear-gradient(110deg, #006b9f, var(--brand-blue) 48%, var(--brand-violet));
+  --brand-highlight: linear-gradient(110deg, var(--brand-cyan), var(--brand-violet));
+  --brand-on-action: #fff;
+  --brand-action-shadow: 0 8px 24px #004cb42b;
+
+  --brand-bg: #080f27;
+  --brand-surface: #111c38;
+  --brand-subtle: #162448;
+  --brand-raised: #1b2b54;
+  --brand-code: #0b1530;
+  --brand-border: #324674;
+  --brand-ink: #edf3ff;
+  --brand-muted: #aabce2;
+  --brand-accent: #69d8ff;
+  --brand-link: #a6bcff;
+  --brand-purple: #c6a6ff;
+  --brand-cyan-tint: #132e50;
+  --brand-purple-tint: #281c4f;
+  --brand-selected: #243b78;
+  --brand-selection: linear-gradient(100deg, #02a9e132, #004cb428 52%, #8640ff31);
+}
+.app-root { color-scheme: dark; }
+.app-root[data-theme="light"] {
+  --brand-bg: #f1f5ff;
+  --brand-surface: #fff;
+  --brand-subtle: #f5f7ff;
+  --brand-raised: #eaf0ff;
+  --brand-code: #eaf1ff;
+  --brand-border: #d6e1f7;
+  --brand-ink: #0a2058;
+  --brand-muted: #4f658d;
+  --brand-accent: #006598;
+  --brand-link: #004cb4;
+  --brand-purple: #5f01cc;
+  --brand-cyan-tint: #e3f6ff;
+  --brand-purple-tint: #f0e8ff;
+  --brand-selected: var(--brand-navy);
+  --brand-selection: linear-gradient(100deg, #02a9e12c, #004cb413 52%, #5f01fc16);
+}

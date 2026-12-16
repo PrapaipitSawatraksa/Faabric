@@ -1,0 +1,133 @@
+.app-root .shell > .app-topbar.workspace-topbar {
+  --topbar-control-height: 36px;
+  --topbar-control-surface: var(--shell-control-bg, var(--brand-surface));
+  grid-area: 1 / 2;
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-width: 0;
+  min-height: 58px;
+  margin: var(--shell-gutter, 12px) var(--shell-gutter, 12px) 12px 0;
+  padding: 7px clamp(9px, 1.55vw, 26px);
+  border: 1px solid var(--shell-glass-edge, var(--brand-border));
+  border-radius: 25px;
+  background: var(--shell-glass, var(--brand-surface));
+  box-shadow: inset 0 1px 0 #ffffff36, 0 12px 28px -13px var(--shell-glass-shadow, #2345854d);
+  color: var(--brand-ink);
+  position: relative;
+  z-index: 60;
+  container: workspace-topbar / inline-size;
+}
+
+.workspace-topbar-context,
+.workspace-topbar-actions {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  gap: 10px;
+}
+
+.workspace-topbar-context { flex: 1 1 auto; }
+.workspace-topbar-actions { flex: 0 1 auto; justify-content: flex-end; }
+
+.workspace-topbar :is(.topbar-mqtt, .topbar-quick-find, .topbar-account) {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  height: var(--topbar-control-height);
+  padding: 0 11px;
+  border: 1px solid var(--brand-border);
+  border-radius: 999px;
+  background: var(--topbar-control-surface);
+  color: var(--brand-ink);
+  white-space: nowrap;
+}
+
+.workspace-topbar .topbar-mqtt { flex: 0 1 auto; font-size: .82rem; font-weight: 650; }
+.workspace-topbar .topbar-mqtt.connected { border-color: #26ae8c58; background: #24c99516; }
+.app-root[data-theme="light"] .workspace-topbar .topbar-mqtt.connected { color: #006d59; }
+.workspace-topbar .connection-dot { flex: 0 0 8px; width: 8px; height: 8px; color: #eb982e; }
+.workspace-topbar .connected .connection-dot { color: #12ad76; }
+.workspace-topbar .unavailable .connection-dot { color: var(--brand-muted); box-shadow: none; }
+
+.workspace-topbar .topbar-breadcrumb {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  gap: 8px;
+  color: var(--brand-muted);
+  font-size: .84rem;
+}
+
+.workspace-topbar .topbar-breadcrumb span:first-child { color: var(--brand-accent); font-weight: 750; }
+.workspace-topbar .topbar-breadcrumb [aria-current] { color: var(--brand-ink); font-weight: 600; white-space: nowrap; }
+
+.workspace-topbar :is(.topbar-breadcrumb [aria-current], .topbar-mqtt span:last-child, .topbar-quick-find span, .topbar-account-name) {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.workspace-topbar .topbar-quick-find {
+  appearance: none;
+  justify-content: flex-start;
+  flex: 0 0 auto;
+  width: clamp(120px, 13vw, 176px);
+  color: var(--brand-muted);
+  font: inherit;
+  font-size: .84rem;
+  font-weight: 500;
+}
+
+.workspace-topbar .topbar-quick-find:hover { border-color: var(--brand-accent); color: var(--brand-ink); }
+.workspace-topbar .topbar-quick-find:focus-visible { outline: 2px solid var(--brand-accent); outline-offset: 2px; }
+
+.workspace-topbar :is(.topbar-quick-find, .topbar-account) > svg {
+  display: block;
+  flex: 0 0 16px;
+  width: 16px;
+  height: 16px;
+}
+
+.workspace-topbar .topbar-account > svg { color: var(--brand-accent); }
+.workspace-topbar .topbar-account-name { max-width: 118px; font-size: .84rem; }
+.workspace-topbar .topbar-account-role {
+  padding: 3px 7px;
+  border-radius: 999px;
+  background: var(--brand-selection);
+  color: var(--brand-muted);
+  font-size: .72rem;
+}
+
+.sidebar[data-compact="false"] ~ .workspace-topbar .topbar-account { display: none; }
+
+@container workspace-topbar (max-width: 650px) {
+  .workspace-topbar .topbar-breadcrumb { display: none; }
+}
+
+@container workspace-topbar (max-width: 430px) {
+  .workspace-topbar-actions { gap: 5px; }
+  .workspace-topbar .topbar-quick-find {
+    justify-content: center;
+    width: var(--topbar-control-height);
+    padding: 0;
+  }
+  .workspace-topbar .topbar-quick-find span,
+  .workspace-topbar .topbar-account-role { display: none; }
+  .workspace-topbar .topbar-account { padding-inline: 7px; }
+  .workspace-topbar .topbar-account-name { max-width: 63px; font-size: .75rem; }
+  .workspace-topbar .topbar-mqtt { font-size: .74rem; }
+}
+
+@media (max-width: 600px) {
+  .app-root .shell > .app-topbar.workspace-topbar {
+    --topbar-control-height: 32px;
+    gap: 6px;
+    min-height: 48px;
+    margin-bottom: 8px;
+    padding: 5px 7px;
+    border-radius: 20px;
+  }
+}
